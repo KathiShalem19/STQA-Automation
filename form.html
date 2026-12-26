@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>New Registration</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: white;
+        }
+
+        .container {
+            width: 730px;
+            background-color: #e9e6c9;
+            margin: 20px;
+            padding-bottom: 15px;
+        }
+
+        h2 {
+            background-color: #82aebe;
+            color: #244d70;
+            padding: 12px;
+            margin: 0;
+            font-size: 22px;
+        }
+
+        table {
+            padding: 15px 10px;
+            width: 100%;
+        }
+
+        td {
+            padding: 12px 0;
+            font-size: 15px;
+        }
+
+        input {
+            width: 165px;
+            height: 22px;
+            font-size: 16px;
+        }
+
+        select {
+            width: 200px;
+            height: 35px;
+        }
+
+        .message {
+            margin-left: 5px;
+        }
+
+        .captcha {
+            background-color: #9bc5a0;
+            color: darkgreen;
+            font-size: 20px;
+            font-weight: bold;
+            padding: 10px;
+            letter-spacing: 5px;
+        }
+
+        button {
+            padding: 5px 12px;
+            cursor: pointer;
+        }
+
+        .email-note {
+            color: brown;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>New Registration</h2>
+
+    <form onsubmit="return validateForm()">
+
+        <table>
+
+            <tr>
+                <td>Choose User Id</td>
+                <td>
+                    <input type="text" id="userid"
+                           placeholder="Enter User ID" required>
+                    <span class="message">Enter User ID</span>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Password</td>
+                <td>
+                    <input type="password" id="password"
+                           placeholder="Enter Password" required>
+                    <span class="message">Enter Password</span>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Confirm Password</td>
+                <td>
+                    <input type="password" id="confirm"
+                           required>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Name</td>
+                <td>
+                    <input type="text" id="name"
+                           style="width:225px" required>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Email</td>
+                <td>
+                    <input type="email" id="email"
+                           style="width:225px" required>
+                    <span class="email-note">
+                        (Requires verification. Will not be published.)
+                    </span>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Country</td>
+                <td>
+                    <select id="country">
+                        <option>India</option>
+                        <option>USA</option>
+                        <option>UK</option>
+                        <option>Australia</option>
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <span class="captcha">23 4 7</span>
+                </td>
+
+                <td>
+                    Please enter the verification number exactly as shown in left.
+                    <br><br>
+
+                    <input type="text" id="captchaInput"
+                           required>
+
+                    <button type="submit"
+                            style="float:right">
+                        Register
+                    </button>
+                </td>
+            </tr>
+
+        </table>
+
+    </form>
+
+</div>
+
+<script>
+    function validateForm() {
+
+        let userid = document.getElementById("userid").value;
+        let password = document.getElementById("password").value;
+        let confirm = document.getElementById("confirm").value;
+        let email = document.getElementById("email").value;
+        let captcha = document.getElementById("captchaInput").value;
+
+        if (userid == "" || password == "" ||
+            confirm == "" || email == "" || captcha == "") {
+
+            alert("Please fill all mandatory fields");
+            return false;
+        }
+
+        if (password !== confirm) {
+            alert("Password and Confirm Password do not match");
+            return false;
+        }
+
+        if (captcha !== "2347") {
+            alert("Invalid verification number");
+            return false;
+        }
+
+        alert("Registration Successful!");
+
+        return false;
+    }
+</script>
+
+</body>
+</html>
